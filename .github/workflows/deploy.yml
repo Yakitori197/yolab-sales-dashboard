@@ -1,0 +1,38 @@
+name: Deploy to GitHub Pages
+
+# Manual only. Pages is not enabled for this repository yet; enabling it is an
+# owner decision (Settings → Pages → Source: GitHub Actions).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify before deployment
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+    with:
+      upload-pages: true
+
+  deploy:
+    name: Deploy
+    # Runs only when every leg of the verification matrix succeeded.
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
