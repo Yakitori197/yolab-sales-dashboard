@@ -5,8 +5,10 @@
 ## 目標
 瀏覽器端中小企業營運報表儀表板，與 yolab-excel-auditor 組成「資料健檢 → 報表」。提案與 UI 都已獲使用者確認。
 
-## 狀態：功能、測試、CI、文件完成；只有本機 commit
-- 尚未建立 GitHub repo、尚未 push、尚未啟用 Pages。**三者都要先問使用者。** 本機沒有 gh CLI。
+## 狀態：已 push，第一次 CI 全部通過
+- Repo：https://github.com/Yakitori197/yolab-sales-dashboard （public，使用者建立；經授權 push `main` `e29726e`）
+- 第一次 CI（run 48000271330）：Ubuntu／Windows × Node 22／24 四個 job 全部 success。
+- **Pages 尚未啟用；之後每次 push 也要先問使用者。** 本機沒有 gh CLI。
 - 驗證報告：`D:\case\GITHUB DOCS\yolab-sales-dashboard-驗證報告-2026-12-08.md`（只記錄實際執行的指令；未驗證項目列在報告中）。
 
 ## 已完成
@@ -18,11 +20,9 @@
 - M7 `.github/workflows/ci.yml`（Ubuntu／Windows × Node 22／24）、`deploy.yml`（只能手動、需 CI 全部通過）、README（中／英）、CHANGELOG、SECURITY、PRIVACY、LICENSE
 
 ## 已知未驗證
-- GitHub Actions 從未在 GitHub 上執行（Windows、Node 22／24、workflow YAML 語法皆未驗證）
+- `deploy.yml` 從未執行；CI log／artifact 未逐行檢查
 - 部署與 Pages
 - npm 12 的 `--allow-remote=root` 行為
 
 ## 下一步（需使用者授權）
-1. 建立 GitHub repo `Yakitori197/yolab-sales-dashboard` 並 push
-2. 觀察第一次 CI 結果並修正
-3. 決定是否啟用 Pages（Settings → Pages → Source: GitHub Actions，再手動執行 deploy）
+1. 決定是否啟用 Pages（Settings → Pages → Source: GitHub Actions，再手動執行 deploy）
