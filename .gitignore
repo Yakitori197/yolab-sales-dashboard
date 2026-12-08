@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+
+# Vite / TypeScript caches
+*.tsbuildinfo
+.vite/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment / secrets — must never be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Local user data / uploads (this app never persists user files, but guard anyway)
+uploads/
+tmp/
