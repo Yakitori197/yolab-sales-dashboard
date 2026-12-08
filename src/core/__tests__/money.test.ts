@@ -13,10 +13,10 @@ describe('parseAmount', () => {
   it('strips thousands separators', () => {
     expect(parseAmount('1,234')).toBe(1234);
     expect(parseAmount('1,234,567.89')).toBe(1234567.89);
-    expect(parseAmount('1，234')).toBe(1234); // full-width comma
+    expect(parseAmount('1\uFF0C234')).toBe(1234); // full-width comma
     expect(parseAmount('1 234 567')).toBe(1234567);
     expect(parseAmount("1'234")).toBe(1234); // Swiss
-    expect(parseAmount('1 234')).toBe(1234); // NBSP
+    expect(parseAmount('1\u00A0234')).toBe(1234); // NBSP
   });
 
   it('strips currency symbols and codes', () => {
@@ -36,7 +36,7 @@ describe('parseAmount', () => {
 
   it('understands negative / refund notations', () => {
     expect(parseAmount('-1,200')).toBe(-1200);
-    expect(parseAmount('−1200')).toBe(-1200); // Unicode minus
+    expect(parseAmount('\u22121200')).toBe(-1200); // Unicode minus
     expect(parseAmount('1200-')).toBe(-1200);
     expect(parseAmount('(1,200)')).toBe(-1200);
     expect(parseAmount('(NT$1,200)')).toBe(-1200);
@@ -46,7 +46,7 @@ describe('parseAmount', () => {
   });
 
   it('handles full-width digits and decimals', () => {
-    expect(parseAmount('１，２３４')).toBe(1234);
+    expect(parseAmount('１\uFF0C２３４')).toBe(1234);
     expect(parseAmount('.5')).toBe(0.5);
     expect(parseAmount('0.10')).toBe(0.1);
   });

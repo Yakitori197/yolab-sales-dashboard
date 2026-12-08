@@ -104,7 +104,7 @@ describe('parseDate', () => {
 
   it('parses full-width digits', () => {
     expect(toHalfWidth('２０２６／１２／０８')).toBe('2026/12/08');
-    expect(parseDate('２０２６－１２－０８', TPE)).toBe('2026-12-08');
+    expect(parseDate('２０２６\uFF0D１２\uFF0D０８', TPE)).toBe('2026-12-08');
   });
 
   it('resolves M/D/Y vs D/M/Y', () => {

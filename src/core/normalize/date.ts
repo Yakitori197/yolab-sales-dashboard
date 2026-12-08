@@ -23,7 +23,7 @@ export interface DateParseOptions {
   date1904?: boolean;
 }
 
-const FULL_WIDTH = /[０-９／－．：]/g;
+const FULL_WIDTH = /[０-９／\uFF0D．：]/g;
 
 /** Converts full-width digits and separators (０-９／－．：) to ASCII. */
 export function toHalfWidth(text: string): string {

@@ -23,8 +23,8 @@ export function parseAmount(value: unknown): number | null {
   if (typeof value !== 'string') return null;
 
   let text = toHalfWidth(value)
-    .replace(/[，]/g, ',')
-    .replace(/[−‒–﹣－]/g, '-')
+    .replace(/[\uFF0C]/g, ',')
+    .replace(/[\u2212\u2012\u2013\uFE63\uFF0D]/g, '-')
     .trim();
   if (text === '') return null;
 
@@ -33,7 +33,7 @@ export function parseAmount(value: unknown): number | null {
     negative = true;
     text = text.slice(1, -1).trim();
   }
-  text = text.replace(CURRENCY, '').replace(/[\s  ']/g, '');
+  text = text.replace(CURRENCY, '').replace(/[\s\u00A0\u202F']/g, '');
   if (text.startsWith('-')) {
     negative = !negative;
     text = text.slice(1);
