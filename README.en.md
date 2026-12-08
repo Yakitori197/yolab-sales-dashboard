@@ -7,6 +7,8 @@
 
 Turn sales or order lines (CSV/XLSX) into a one-page operating report. **Files are parsed and calculated inside your browser. Nothing is uploaded and no external API is called.**
 
+**Try it online: <https://yakitori197.github.io/yolab-sales-dashboard/>**
+
 Built and maintained by [YoLab Software Studio](https://yakitori197.github.io/YoLab/), MIT licensed. Pairs with [YoLab Excel Auditor](https://github.com/Yakitori197/yolab-excel-auditor): check data quality there first, then build the report here.
 
 ![Operating report (light)](docs/screenshots/report-light.png)
@@ -116,7 +118,7 @@ Files in `public/samples/` are **synthetic data** for a fictional tea shop, with
 
 A static site; `base: './'` in `vite.config.ts` keeps asset paths relative so it works from any sub-path.
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) is **manual only** and runs only on `main`: it calls the full CI matrix and deploys the same verified `dist/` only after every leg passes. GitHub Pages is **not enabled yet**; to enable it, set Settings → Pages → Source to GitHub Actions and run the workflow by hand.
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) is **manual only** and runs only on `main`: it calls the full CI matrix and deploys the same verified `dist/` only after every leg passes. Live site: <https://yakitori197.github.io/yolab-sales-dashboard/>. To update it, run Actions → Deploy to GitHub Pages by hand.
 
 ## Architecture
 

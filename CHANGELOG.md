@@ -23,7 +23,7 @@
 - 計算核心（`src/core`）為純函式，Vitest 單元測試與整合測試，核心覆蓋率門檻 90%。
 - Playwright E2E（桌面與手機），以正式 build 與 GitHub Pages 子路徑執行。
 - 虛構的合成示範資料（完整檔與缺欄檔）及產生腳本。
-- GitHub Actions：Ubuntu／Windows × Node 22／24 執行 lint、typecheck、coverage、build、`npm audit`（不設門檻）、E2E；只能手動觸發、需等全部驗證成功的 Pages 部署 workflow（Pages 尚未啟用）。
+- GitHub Actions：Ubuntu／Windows × Node 22／24 執行 lint、typecheck、coverage、build、`npm audit`（不設門檻）、E2E；只能手動觸發、需等全部驗證成功的 Pages 部署 workflow；GitHub Pages 已啟用：<https://yakitori197.github.io/yolab-sales-dashboard/>。
 
 ### Security
 

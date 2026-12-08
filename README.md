@@ -7,6 +7,8 @@
 
 把銷售或訂單明細（CSV／XLSX）變成一頁看得懂的營運報表。**檔案只在您的瀏覽器內解析與計算，不會上傳，也不會呼叫任何外部 API。**
 
+**線上試用：<https://yakitori197.github.io/yolab-sales-dashboard/>**
+
 由 [YoLab 軟體開發工作室](https://yakitori197.github.io/YoLab/) 製作與維護，MIT License。和 [YoLab Excel Auditor](https://github.com/Yakitori197/yolab-excel-auditor) 搭配使用：先用 Auditor 檢查資料品質，再用本工具產生報表。
 
 ![營運報表（淺色）](docs/screenshots/report-light.png)
@@ -118,7 +120,7 @@ CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）在 Ubuntu 與 Win
 
 純靜態網站，`vite.config.ts` 使用相對路徑 `base: './'`，可放在任何子路徑。
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) **只能手動觸發**，而且只在 `main` 執行：先呼叫完整 CI 矩陣，全部成功後才部署同一份已驗證的 `dist/`。GitHub Pages 目前**尚未啟用**；要啟用時，到 Settings → Pages → Source 選 GitHub Actions，再手動執行該 workflow。
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) **只能手動觸發**，而且只在 `main` 執行：先呼叫完整 CI 矩陣，全部成功後才部署同一份已驗證的 `dist/`。線上版本：<https://yakitori197.github.io/yolab-sales-dashboard/>。更新網站時，到 Actions → Deploy to GitHub Pages 手動執行。
 
 ## 架構
 

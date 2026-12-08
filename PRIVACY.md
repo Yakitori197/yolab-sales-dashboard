@@ -33,7 +33,7 @@ Exports contain **aggregates only**: no source rows, order IDs, row numbers or f
 ## 第三方 · Third parties
 
 - 開源套件（React、SheetJS、PapaParse、IBM Plex Sans Condensed 字型）在建置時打包進靜態網站，執行時不向第三方發出請求。
-- 若透過 GitHub Pages 造訪，網站的存取紀錄受 GitHub 的隱私政策規範；本工具本身不蒐集任何資料。目前 GitHub Pages 尚未啟用。
+- 若透過 GitHub Pages 造訪，網站的存取紀錄受 GitHub 的隱私政策規範；本工具本身不蒐集任何資料。線上版本：<https://yakitori197.github.io/yolab-sales-dashboard/>。
 
 ## 聯絡 · Contact
 
