@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 
 // Strict CSP for the production build only (the dev server needs an inline
-// React-refresh preamble). connect-src 'none' documents and enforces that the
-// app never calls a network API with user data.
+// React-refresh preamble). connect-src 'self' (same-origin demo files only) means the
+// page cannot send data to any other host.
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
