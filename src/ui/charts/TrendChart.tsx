@@ -66,9 +66,10 @@ export function TrendChart({ width, points, previous, granularity }: Props) {
     if (e.key in keys) {
       e.preventDefault();
       setActive((a) => Math.min(n - 1, Math.max(0, (a ?? (keys[e.key]! > 0 ? -1 : n)) + keys[e.key]!)));
-    } else if (e.key === 'Home') setActive(0);
-    else if (e.key === 'End') setActive(n - 1);
-    else if (e.key === 'Escape') setActive(null);
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault(); // step the chart instead of scrolling the page
+      setActive(e.key === 'Home' ? 0 : n - 1);
+    } else if (e.key === 'Escape') setActive(null);
   };
 
   const a = active === null ? null : points[active]!;
