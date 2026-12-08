@@ -75,7 +75,7 @@ export function buildReport(records: readonly SaleRecord[], opts: ReportOptions)
     trend: trend(current, opts.filter.range, opts.granularity, ko),
     comparison,
     items: f.itemRanking.enabled ? breakdown(current, 'item', { ...ko, limit: topN }) : null,
-    channels: f.channel.enabled ? breakdown(current, 'channel', { ...ko, limit: 8 }) : null,
-    regions: f.region.enabled ? breakdown(current, 'region', { ...ko, limit: 8 }) : null,
+    channels: f.channel.enabled ? breakdown(current, 'channel', { ...ko, limit: 7 }) : null,
+    regions: f.region.enabled ? breakdown(current, 'region', { ...ko, limit: 7 }) : null,
   };
 }

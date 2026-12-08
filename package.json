@@ -40,6 +40,7 @@
     "generate:samples": "node samples/generate-samples.mjs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
     "papaparse": "^5.5.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

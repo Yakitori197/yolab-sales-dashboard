@@ -57,7 +57,7 @@ const CHANNELS = [
   { name: '官網', w: 30 },
   { name: '實體門市', w: 28 },
   { name: '電商平台', w: 30 },
-  { name: '企業團購', w: 6 },
+  { name: '企業團購', w: 3 },
   { name: '市集快閃', w: 6 },
 ];
 const REGIONS = [
@@ -100,7 +100,7 @@ for (let ms = start; ms <= end; ms += DAY) {
     const lines = 1 + (rand() < 0.35 ? 1 : 0) + (rand() < 0.1 ? 1 : 0);
     for (let l = 0; l < lines; l++) {
       const p = weighted(PRODUCTS);
-      const qty = channel === '企業團購' ? 5 + Math.floor(rand() * 20) : 1 + (rand() < 0.25 ? 1 : 0) + (rand() < 0.08 ? 2 : 0);
+      const qty = channel === '企業團購' ? 3 + Math.floor(rand() * 6) : 1 + (rand() < 0.25 ? 1 : 0) + (rand() < 0.08 ? 2 : 0);
       const discount = channel === '企業團購' ? 0.85 : channel === '電商平台' && rand() < 0.3 ? 0.9 : 1;
       const price = Math.round(p.price * discount);
       rows.push([id, serial(ms), channel, region, p.name, qty, price, price * qty, p.cost * qty]);
