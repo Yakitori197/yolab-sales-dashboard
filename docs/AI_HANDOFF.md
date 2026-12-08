@@ -3,19 +3,26 @@
 更新：2026-12-08（Claude Code）
 
 ## 目標
-瀏覽器端中小企業營運報表儀表板，與 yolab-excel-auditor 組成「資料健檢 → 報表」。提案已獲使用者確認；**UI 完成後須先給使用者確認，再做 E2E／CI／文件**。
+瀏覽器端中小企業營運報表儀表板，與 yolab-excel-auditor 組成「資料健檢 → 報表」。提案與 UI 都已獲使用者確認。
 
-## 已完成（本機 commit，未建立 GitHub repo、未 push）
+## 狀態：功能、測試、CI、文件完成；只有本機 commit
+- 尚未建立 GitHub repo、尚未 push、尚未啟用 Pages。**三者都要先問使用者。** 本機沒有 gh CLI。
+- 驗證報告：`D:\case\GITHUB DOCS\yolab-sales-dashboard-驗證報告-2026-12-08.md`（只記錄實際執行的指令；未驗證項目列在報告中）。
+
+## 已完成
 - M0 骨架（Vite 8、React 18、TS strict、SheetJS CDN 0.20.3、build 時注入 CSP）
-- M1 `src/core/date/civil.ts`、`src/core/normalize/{date,money}.ts`
-- M2 `src/core/{parse,mapping,records,aggregate,compare,report,export}`
-- M3 `samples/generate-samples.mjs` → `public/samples/`；整合測試
-- M4–M5 UI（`src/ui/`）：匯入、欄位對應、資料檢查、篩選、KPI、趨勢／排行／分布 SVG 圖表（含表格檢視）、中英、主題、彙總 CSV／PNG／列印；SheetJS 延遲載入。**等待使用者確認 UI**
+- M1–M2 計算核心 `src/core/`（日期、金額、解析、欄位對應、彙總、比較、報表、CSV 匯出）
+- M3 示範資料 `samples/generate-samples.mjs` → `public/samples/`
+- M4–M5 UI `src/ui/`（使用者已確認）
+- M6 Playwright E2E `e2e/`、README 截圖 `docs/screenshots/`
+- M7 `.github/workflows/ci.yml`（Ubuntu／Windows × Node 22／24）、`deploy.yml`（只能手動、需 CI 全部通過）、README（中／英）、CHANGELOG、SECURITY、PRIVACY、LICENSE
 
-驗證：`npx vitest run --coverage` → 76 passed；statements 98.48%、branches 95%（M2 時量測）；`tsc --noEmit`、`eslint src` 通過；`npm install` 0 vulnerabilities。
+## 已知未驗證
+- GitHub Actions 從未在 GitHub 上執行（Windows、Node 22／24、workflow YAML 語法皆未驗證）
+- 部署與 Pages
+- npm 12 的 `--allow-remote=root` 行為
 
-## 下一步
-1. 依使用者對 UI 的回饋修改
-2. M6 Playwright E2E 與截圖；M7 CI（Windows／Linux 矩陣、`npm audit` 不加門檻）、手動觸發 deploy、README／CHANGELOG／SECURITY／PRIVACY
-3. M8 在 `D:\case\GITHUB DOCS` 寫驗證報告
-- 建立 GitHub repo、push、Pages 都要先問使用者。
+## 下一步（需使用者授權）
+1. 建立 GitHub repo `Yakitori197/yolab-sales-dashboard` 並 push
+2. 觀察第一次 CI 結果並修正
+3. 決定是否啟用 Pages（Settings → Pages → Source: GitHub Actions，再手動執行 deploy）
